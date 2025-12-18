@@ -1,0 +1,298 @@
+/* MONTSERRAT:
+.montserrat-<uniquifier> {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+} 
+  QUANTICO:
+  .quantico-regular {
+  font-family: "Quantico", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.quantico-bold {
+  font-family: "Quantico", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.quantico-regular-italic {
+  font-family: "Quantico", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.quantico-bold-italic {
+  font-family: "Quantico", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+*/
+
+/* NORMALIZACION: */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* para que el padding y el border no modifiquen las dimensiones de los elementos */
+    font-family: 'Quantico', sans-serif;
+    list-style: none;
+    text-decoration: none;
+}
+
+header{
+    position: fixed;
+    right: 0;
+    top: 0;
+    margin-top: 10px;
+    z-index: 100;/* para que el header quede por encima de otros elementos, es el eje z */
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 3%;
+    background-color: transparent;
+    margin-bottom: 20px; /*TODO arreglar q la imagen y el texto estan muy cerca del header */
+}
+
+.logo{
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 40px;
+    color: white;
+}
+
+ul{
+    display: flex;
+}
+
+.navlist li a{
+    font-family: "Quantico", sans-serif;
+    margin: 10px 20px;
+    font-style: normal;
+    font-size: 20px;
+    font-weight: 100;
+    color: #ff92ad;
+    text-decoration: underline;
+    transition: all 1s ease;
+}
+
+.navlist li a:hover{
+    color: #f93767;
+}
+
+#menu-toggle{
+    display: none;
+}
+
+#menu-icon{
+    font-size: 30px;
+    color: #ff92ad;
+    cursor: pointer;
+    z-index: 101; /* para que el icono del menu quede por encima del header */
+    cursor: pointer; /* para que el cursor cambie a una mano al pasar por encima del icono */
+}
+
+.menu-icon-action{
+    display: block;
+}
+
+body{
+    margin-top: 20px;
+    background: linear-gradient(230.59deg, white 0%, #f9afc2 50%);
+}
+
+.hero{
+    height: 100%;
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 2rem;
+    background: none;
+}
+
+section{
+    background-color: white;
+}
+
+.hero-text{
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    display: grid;
+    place-items: center;
+}
+
+
+.hero a{
+    display: inline-block;
+    font-family: "Quantico", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    font-size: 20px;
+    color: #ff92ad;
+    margin: 20px;
+    border: 2px solid #ff92ad;
+    border-radius: 30px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+}
+
+.hero a:hover{
+    background-color: #ff92ad;
+    color: white;
+}
+.hero-text h5{
+    font-family: "Quantico", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+    font-size: 30px;
+    color: #ff92ad;
+    margin-bottom: 20px;
+    opacity: 1;
+}
+
+.hero-text p{
+    font-family: "Quantico", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+    font-size: 20px;
+    color: #ff92ad;
+    margin-bottom: 20px;
+    opacity: 1;
+}
+
+.hero img{
+    margin-top: 50px;
+    width: 50%;
+    border-radius: 20px;
+    animation: float 6s ease-in-out infinite;
+    margin: 10% 0% 0% 30%;
+    opacity: 0.9;
+}
+
+footer{
+    text-align: center;
+    padding: 20px;
+    background-color: #fff0f5;
+    color: #ff92ad;
+    font-family: "Quantico", sans-serif;
+    font-weight: 400;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+
+  section{
+    background-color: transparent;
+  }
+
+  .hero{
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding-top: 110px; /* 👈 clave */
+  }
+
+  .hero-img{
+      order: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 10px; /* opcional, ajuste fino */
+  }
+
+  .hero-text{
+      order: 2;
+      width: 100%;
+  }
+
+  .hero img{
+      width: 65%;
+      max-width: 260px;
+      margin: 0;
+  }
+
+  /*TODO agragar codigo tablet desde navlist hacia abajo*/
+  .navlist{
+      position: absolute;
+      top: 100%;
+      right: -100%;
+      width: 150px;
+      background-color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: right;
+      padding: 30px 20px;
+      transition: all 0.3s ease;
+  }
+
+  .navlist a{
+    font-size: 18px;
+    text-align: end;
+  }
+
+  .hero-text{
+    margin-left: 10px;
+  }
+
+  #menu-toggle:checked ~ .navlist{
+      right: 0;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .hero{
+      min-height: auto;      /* 🔑 deja de forzar 100vh */
+      padding-top: 140px;    /* respeta el header */
+      padding-bottom: 80px;  /* evita que quede cortado */
+      align-items: start;    /* contenido más arriba */
+  }
+
+  .hero img{
+      width: 55%;
+  }
+
+  .navlist{
+      position: absolute;
+      top: 100%;
+      right: -100%;
+      width: 100px;
+      background-color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: right;
+      padding: 30px 20px;
+      transition: all 0.3s ease;
+  }
+
+  .navlist a{
+    font-size: 18px;
+    text-align: end;
+  }
+
+  .hero-text{
+    margin-left: 10px;
+  }
+
+  #menu-toggle:checked ~ .navlist{
+      right: 0;
+  }
+}
+
